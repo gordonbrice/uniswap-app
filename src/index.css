@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    background-color: #0D0E0F;
+    color: #F5F6FC;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #131415;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2C2D30;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3D3E40;
+  }
+
+  /* Remove number input spinners */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] { -moz-appearance: textfield; }
+}
+
+@layer components {
+  .card {
+    @apply bg-uni-surface border border-uni-border rounded-xl2 p-4;
+  }
+
+  .card-sm {
+    @apply bg-uni-surface2 border border-uni-border rounded-xl p-3;
+  }
+
+  .btn-primary {
+    @apply bg-uni-pink text-uni-bg font-semibold py-3 px-6 rounded-xl2
+           hover:bg-opacity-90 active:scale-95 transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-uni-surface2 border border-uni-border text-uni-text font-medium py-2 px-4 rounded-xl
+           hover:border-uni-border2 active:scale-95 transition-all duration-150;
+  }
+
+  .token-input {
+    @apply bg-transparent text-4xl font-medium text-uni-text placeholder-uni-text3
+           w-full focus:outline-none;
+  }
+
+  .label-sm {
+    @apply text-xs font-medium text-uni-text2 uppercase tracking-wide;
+  }
+
+  .tag {
+    @apply text-xs font-medium bg-uni-surface2 border border-uni-border
+           rounded-full px-2 py-0.5 text-uni-text2;
+  }
+
+  .divider {
+    @apply border-t border-uni-border my-2;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-bg {
+    background: radial-gradient(ellipse at 50% 0%, rgba(252, 114, 255, 0.08) 0%, transparent 60%);
+  }
+
+  .gradient-pink {
+    background: linear-gradient(135deg, #FC72FF 0%, #A855F7 100%);
+  }
+
+  .gradient-blue {
+    background: linear-gradient(135deg, #4DA1FF 0%, #0066FF 100%);
+  }
+}
+
+/* Rainbow Kit overrides */
+[data-rk] {
+  --rk-font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+/* Glowing focus ring */
+.focus-ring:focus-within {
+  box-shadow: 0 0 0 1px rgba(252, 114, 255, 0.4);
+}
+
+/* Number shimmer animation for loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1B1C1E 25%, #2C2D30 50%, #1B1C1E 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
